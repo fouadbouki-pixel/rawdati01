@@ -1,0 +1,33 @@
+روضتي — طريقة النشر الصحيحة على الإنترنت
+
+مهم: لا تستخدم GitHub Pages لهذا المشروع. المشروع يحتاج خادم Node.js وقاعدة بيانات PostgreSQL، وGitHub Pages يستضيف صفحات ثابتة فقط.
+
+الخطوة 1 — رفع الملفات إلى GitHub
+1) فك ضغط ملف roddati-online-test-free-flat.zip على جهازك.
+2) افتح المستودع في GitHub.
+3) من Code اختر Add file ثم Upload files.
+4) ارفع محتويات المجلد المفكوكة كلها، وليس ملف ZIP نفسه.
+5) تأكد أن render.yaml و package.json يظهران مباشرة في الصفحة الرئيسية للمستودع، وبجوارهما مجلدا frontend و backend.
+6) اضغط Commit changes.
+
+الخطوة 2 — تشغيل الموقع على Render
+1) افتح https://dashboard.render.com وسجل الدخول.
+2) اختر New + ثم Blueprint.
+3) اربط حساب GitHub، ثم اختر مستودع roddati-platform.
+4) راجع أن Render وجد ملف render.yaml.
+5) عند طلب PLATFORM_ADMIN_INITIAL_PASSWORD أدخل كلمة مرور أولية قوية. لا تضعها في GitHub.
+6) اضغط Deploy Blueprint.
+7) انتظر حتى تصبح خدمة roddati-platform بحالة Live.
+8) افتح رابط الخدمة الذي يعطيك Render، ثم أضف /login.
+
+معلومات دخول الإدارة الأولية:
+اسم المستخدم: fouadbouki
+كلمة المرور: هي القيمة التي أدخلتها في Render داخل PLATFORM_ADMIN_INITIAL_PASSWORD.
+
+ملاحظة: كلمة المرور لا تُحفظ في GitHub. يفضل تغيير كلمة المرور بعد أول دخول.
+
+فحص الاتصال:
+افتح رابط الموقع متبوعًا بـ /api/health. يجب أن ترى status: ok و database: connected.
+
+سبب رسالة index.html:
+في مشروع روضتي ملف index.html موجود في frontend/index.html لأن الواجهة مبنية بـ Vite. لا يوجد index.html في جذر المشروع لأن GitHub Pages ليس منصة تشغيل مناسبة لخادم Node.js وقاعدة البيانات. Render يشغّل التطبيق ويعرض الواجهة من الخادم نفسه.
